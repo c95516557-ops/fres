@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Нутри: ИИ-помощник по питанию</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9f0ec;--sf:#fff;--ink:#14261d;--mu:#62766a;--ln:#dbe5df;--gr:#1f9d62;--grs:#dff3e8;--or:#d9780f;--ors:#fdecd2;--rd:#c8374f;--yl:#c99a14;--hero:#14261d;--heroink:#f2fbf5;--lime:#c9f26b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1511;--sf:#17221c;--ink:#eaf4ee;--mu:#92a89b;--ln:#26362d;--gr:#45cb8a;--grs:#1b3a2a;--or:#f0a04a;--ors:#3a2a14;--rd:#ef6b82;--yl:#e4b93e;--hero:#1d3327;--heroink:#f2fbf5}}
+:root[data-theme="dark"]{--bg:#0d1511;--sf:#17221c;--ink:#eaf4ee;--mu:#92a89b;--ln:#26362d;--gr:#45cb8a;--grs:#1b3a2a;--or:#f0a04a;--ors:#3a2a14;--rd:#ef6b82;--yl:#e4b93e;--hero:#1d3327;--heroink:#f2fbf5}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 Manrope,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--gr);outline-offset:2px}
+.app{max-width:430px;margin:0 auto;padding:14px 16px 120px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.logo{display:flex;align-items:center;gap:8px;font:700 19px Unbounded,sans-serif}
+.logo i{width:30px;height:30px;border-radius:10px 10px 10px 2px;background:var(--gr);display:grid;place-items:center;font-style:normal;font-size:16px}
+.top .r{display:flex;gap:8px;align-items:center}
+.chip{background:var(--sf);border:1px solid var(--ln);border-radius:999px;padding:7px 12px;font-weight:800;font-size:13px}
+.chip b{color:var(--gr)}
+.pro{width:36px;height:36px;border-radius:50%;background:var(--lime);color:#14261d;font-weight:800;font-size:11px}
+.hero{margin-top:16px;background:var(--hero);color:var(--heroink);border-radius:26px;padding:20px 18px 18px}
+.hero h2{margin:0;font:500 13px Manrope;opacity:.75}
+.big{font:700 25px/1.2 Unbounded,sans-serif;margin:6px 0 16px}
+.big em{font-style:normal;color:var(--lime)}
+.row{display:grid;grid-template-columns:78px 1fr 74px;align-items:center;gap:10px;margin-top:10px;font-size:13px}
+.row span:last-child{text-align:right;opacity:.85}
+.bar{height:9px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:var(--lime);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.scan{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.sb{background:var(--sf);border:1.5px solid var(--ln);border-radius:22px;padding:16px 12px;text-align:left;min-height:116px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s}
+.sb:active{transform:scale(.97)}
+.sb .ic{font-size:28px}.sb b{font:700 14px/1.25 Unbounded,sans-serif}.sb small{color:var(--mu);font-size:12px}
+.sb.p{background:var(--gr);border-color:var(--gr);color:#fff}.sb.p small{color:#e6fff0}
+.demo{display:block;margin:10px auto 0;font-size:13px;font-weight:600;color:var(--mu);text-decoration:underline;text-underline-offset:3px;padding:6px}
+h3{font:700 16px Unbounded,sans-serif;margin:26px 0 10px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:24px;padding:18px}
+.tag{display:inline-block;background:var(--grs);color:var(--gr);font-weight:800;font-size:12px;border-radius:8px;padding:3px 8px}
+.card h4{margin:8px 0 2px;font:700 17px/1.25 Unbounded,sans-serif}
+.card .sub{color:var(--mu);font-size:13px}
+.ing{list-style:none;margin:14px 0;padding:0;display:grid;gap:8px}
+.ing li{display:flex;align-items:center;gap:10px;font-weight:600;padding:9px 11px;border-radius:12px}
+.ing .ok{background:var(--grs)}.ing .no{background:var(--ors)}
+.ing .m{margin-left:auto;font-size:12px;font-weight:800}
+.ing .ok .m{color:var(--gr)}.ing .no .m{color:var(--or)}
+.buy{width:100%;background:var(--ink);color:var(--bg);border-radius:16px;padding:13px;font-weight:800;text-align:left;display:flex;justify-content:space-between;align-items:center}
+.buy small{display:block;font-weight:600;opacity:.7;font-size:12px}
+.fr{display:flex;gap:10px;overflow-x:auto;margin:0 -16px;padding:2px 16px 8px;scroll-snap-type:x mandatory}
+.it{flex:0 0 150px;scroll-snap-align:start;background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:12px;border-top:5px solid var(--gr)}
+.it.r{border-top-color:var(--rd)}.it.y{border-top-color:var(--yl)}
+.it .e{font-size:30px}.it b{display:block;margin-top:2px}
+.it .d{font-size:12px;font-weight:800;margin:2px 0 8px}
+.it.r .d{color:var(--rd)}.it.y .d{color:var(--yl)}.it.g .d{color:var(--gr)}
+.lk{display:flex;gap:6px}.lk button{flex:1;border:1px solid var(--ln);border-radius:10px;padding:5px 0;font-size:16px}
+.lk button[aria-pressed=true]{background:var(--grs);border-color:var(--gr)}
+.ghost{width:100%;margin-top:6px;border:1.5px dashed var(--gr);color:var(--gr);border-radius:16px;padding:12px;font-weight:800}
+.disc{margin:28px 0 0;color:var(--mu);font-size:11.5px;text-align:center}
+nav{position:fixed;left:0;right:0;bottom:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:var(--sf);border-top:1px solid var(--ln);z-index:5}
+nav div{max-width:430px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;text-align:center}
+nav button{font-size:11px;font-weight:700;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0}
+nav button span{font-size:20px}
+nav .plus{background:var(--gr);color:#fff;width:54px;height:54px;border-radius:50%;margin:-26px auto 0;justify-content:center;font-size:30px;box-shadow:0 6px 18px rgba(31,157,98,.4)}
+nav .pr{color:var(--or)}
+.ov{position:fixed;inset:0;background:rgba(10,20,15,.55);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.ov.on{display:flex}
+.sh{background:var(--sf);width:100%;max-width:430px;border-radius:28px 28px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom,0px));animation:up .25s ease-out;max-height:88%;overflow:auto}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.vf{height:190px;border-radius:20px;background:#0c1a13;position:relative;overflow:hidden;display:grid;place-items:center;color:#9bb8a6;font-size:13px}
+.vf::before{content:"";position:absolute;inset:26px 34px;border:2px solid var(--lime);border-radius:14px}
+.vf::after{content:"";position:absolute;left:34px;right:34px;height:2px;background:var(--lime);animation:sc 1.2s ease-in-out infinite alternate}
+@keyframes sc{from{top:30px}to{top:158px}}
+.vd{border-radius:18px;padding:14px;margin-top:12px;font-weight:600}
+.vd.ok{background:var(--grs)}.vd.no{background:var(--ors)}
+.vd b{display:block;font:700 16px Unbounded,sans-serif;margin-bottom:4px}
+.x{float:right;font-size:20px;color:var(--mu)}
+.cta{width:100%;background:var(--gr);color:#fff;border-radius:16px;padding:14px;font-weight:800;margin-top:12px}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-weight:700;font-size:13px;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center}
+#toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <div class="logo"><i>🥗</i>Нутри</div>
+    <div class="r"><button class="chip" id="goal" aria-label="Сменить цель">Цель: <b id="goalT"></b></button><button class="pro" data-a="pro" aria-label="Подписка Pro">Pro</button></div>
+  </header>
+
+  <section class="hero" id="home" aria-label="КБЖУ на сегодня">
+    <h2>Сегодня по вашим чекам</h2>
+    <p class="big" id="status"></p>
+    <div id="bars"></div>
+  </section>
+
+  <section class="scan">
+    <button class="sb" data-a="prod"><span class="ic">🔍</span><b>Сканировать товар</b><small>Честный ЗНАК или штрихкод</small></button>
+    <button class="sb p" data-a="chk"><span class="ic">🧾</span><b>Сканировать чек</b><small>QR-код, продукты попадут в холодильник</small></button>
+  </section>
+  <button class="demo" data-a="demo">Загрузить тестовый чек (демо)</button>
+
+  <h3 id="recipes">Что съесть сейчас</h3>
+  <section class="card" id="rc"></section>
+
+  <h3 id="fridge">Мой холодильник</h3>
+  <div class="fr" id="fr"></div>
+  <button class="ghost" data-a="spoil">Рецепт из того, что портится</button>
+
+  <p class="disc">Сервис носит информационный характер и не заменяет консультацию врача.</p>
+</main>
+
+<nav><div>
+  <button data-go="home"><span>🏠</span>Главная</button>
+  <button data-go="fridge"><span>🧊</span>Холодильник</button>
+  <button class="plus" data-a="prod" aria-label="Сканировать">+</button>
+  <button data-go="recipes"><span>📖</span>Рецепты</button>
+  <button class="pr" data-a="pro"><span>⭐</span>Pro 1 490 ₽/год</button>
+</div></nav>
+
+<div class="ov" id="ov"><div class="sh" role="dialog" aria-modal="true" id="sh"></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const goals=[
+ {t:'140 г белка',s:'Осталось добрать <em>40 г белка</em> и 450 ккал до конца дня'},
+ {t:'Без сахара',s:'На сегодня осталось <em>7 г сахара</em> и 450 ккал'},
+ {t:'Набор массы',s:'До нормы не хватает <em>450 ккал</em> и 40 г белка'}];
+let gi=0,loaded=false,pi=0,fridge=[{n:'Огурцы',e:'🥒',d:6},{n:'Зелень',e:'🌿',d:3}],vote={};
+const receipt=[{n:'Творог 5%',e:'🧀',d:2},{n:'Куриное филе',e:'🍗',d:3},{n:'Гречка',e:'🌾',d:180}];
+const nut=[['Калории',1350,1800,'ккал'],['Белки',100,140,'г'],['Жиры',48,70,'г'],['Углеводы',165,220,'г']];
+const prods=[{n:'Йогурт фруктовый, 120 г',ok:0,w:'14 г сахара и всего 3 г белка. Цель это не приблизит.',a:'Лучше взять творог 5%: 18 г белка на 100 г.'},
+ {n:'Творог 5%, 200 г',ok:1,w:'36 г белка и без сахара. Закрывает почти всю вашу цель на ужин.'}];
+const ing=[{n:'Огурцы'},{n:'Зелень'},{n:'Филе индейки',p:220},{n:'Творог 5%',p:160}];
+const days=d=>d>=30?d+' дней':d===1?'1 день':d<5?d+' дня':d+' дней';
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),2200)};
+const sheet=h=>{$('#sh').innerHTML='<button class="x" data-a="close" aria-label="Закрыть">✕</button>'+h;$('#ov').classList.add('on')};
+const close=()=>$('#ov').classList.remove('on');
+
+function renderTop(){$('#goalT').textContent=goals[gi].t;$('#status').innerHTML=goals[gi].s}
+function renderBars(anim){$('#bars').innerHTML=nut.map(r=>`<div class="row"><span>${r[0]}</span><div class="bar"><i style="width:${anim?0:r[1]/r[2]*100}%" data-w="${r[1]/r[2]*100}"></i></div><span>${r[1]}/${r[2]} ${r[3]}</span></div>`).join('');
+ if(anim)requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%')))}
+function renderRecipe(){
+ const has=n=>fridge.some(x=>x.n===n);
+ const need=ing.filter(i=>!has(i.n)),sum=need.reduce((a,i)=>a+(i.p||0),0);
+ $('#rc').innerHTML=`<span class="tag">+40 г белка · 15 минут</span><h4>Закрыть 40 г белка за 15 минут</h4><div class="sub">Тёплый салат с индейкой и творогом</div>
+ <ul class="ing">${ing.map(i=>has(i.n)?`<li class="ok">✅ ${i.n}<span class="m">Уже есть дома</span></li>`:`<li class="no">🟠 ${i.n}<span class="m">Нужно докупить</span></li>`).join('')}</ul>
+ ${need.length?`<button class="buy" data-a="buy"><span>Купить в «Магазин рядом»<small>Выгодно рядом · в наличии</small></span><span>${sum} ₽</span></button>`:`<button class="buy" data-a="cook"><span>Всё есть дома<small>Рецепт готов к приготовлению</small></span><span>Готовить</span></button>`}`}
+function renderFridge(){
+ const l=[...fridge].sort((a,b)=>a.d-b.d);
+ $('#fr').innerHTML=l.map(i=>{const c=i.d<=2?'r':i.d<=4?'y':'g',m=i.d<=2?'🔴':i.d<=4?'🟡':'🟢',v=vote[i.n]||0;
+ return `<div class="it ${c}"><div class="e">${i.e}</div><b>${i.n}</b><div class="d">${m} осталось ${days(i.d)}</div><div class="lk"><button data-v="${i.n}|1" aria-pressed="${v===1}" aria-label="Понравилось">👍</button><button data-v="${i.n}|-1" aria-pressed="${v===-1}" aria-label="Не понравилось">👎</button></div></div>`}).join('')}
+function load(){
+ if(loaded){toast('Этот чек уже загружен');return false}
+ loaded=true;fridge=fridge.concat(receipt);renderFridge();renderRecipe();return true}
+
+function viewfinder(txt){return `<h4 style="margin:0 0 12px;font:700 16px Unbounded,sans-serif">${txt}</h4><div class="vf">Наведите камеру…</div>`}
+function scanProd(){sheet(viewfinder('Сканируем товар'));
+ setTimeout(()=>{const p=prods[pi%2];pi++;$('#sh').innerHTML='<button class="x" data-a="close" aria-label="Закрыть">✕</button>'+
+ `<h4 style="margin:0 0 4px;font:700 16px Unbounded,sans-serif">${p.n}</h4><div class="sub" style="color:var(--mu)">Разбор под цель: ${goals[gi].t}</div>
+ <div class="vd ${p.ok?'ok':'no'}"><b>${p.ok?'✅ Подходит':'⚠️ Не подходит'}</b>${p.w}${p.a?'<br>'+p.a:''}</div>
+ <button class="cta" data-a="prod">Сканировать другой товар</button>`},1500)}
+function scanChk(){sheet(viewfinder('Сканируем QR чека'));
+ setTimeout(()=>{const ok=load();$('#sh').innerHTML='<button class="x" data-a="close" aria-label="Закрыть">✕</button>'+
+ `<h4 style="margin:0 0 8px;font:700 16px Unbounded,sans-serif">${ok?'Чек загружен':'Чек уже в холодильнике'}</h4>
+ <div class="vd ok"><b>${ok?'Добавлено 3 продукта':'Новых продуктов нет'}</b>${receipt.map(i=>i.e+' '+i.n+', '+days(i.d)).join('<br>')}</div>
+ <button class="cta" data-a="close">Смотреть холодильник</button>`},1500)}
+
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){document.getElementById(g.dataset.go).scrollIntoView();return}
+ const v=e.target.closest('[data-v]');if(v){const[n,s]=v.dataset.v.split('|');vote[n]=vote[n]==+s?0:+s;renderFridge();toast('Учтём в рекомендациях. Видно только вам');return}
+ if(e.target.id==='ov'){close();return}
+ if(e.target.closest('#goal')){gi=(gi+1)%goals.length;renderTop();return}
+ const a=(e.target.closest('[data-a]')||{}).dataset;if(!a)return;
+ ({close,prod:scanProd,chk:scanChk,
+  demo:()=>{if(load())toast('Демо-чек загружен: 3 продукта в холодильнике')},
+  buy:()=>toast('Партнёрская ссылка (демо): откроется магазин рядом'),
+  cook:()=>toast('Приятного аппетита! Белок добавлен в дневник'),
+  spoil:()=>{const r=loaded?['Сырники из творога 5%','Творог закончится через 2 дня, сырники закроют 22 г белка за 20 минут.']:['Омлет с зеленью','Зелень портится через 3 дня, омлет закроет 18 г белка за 10 минут.'];
+   sheet(`<h4 style="margin:0 0 8px;font:700 16px Unbounded,sans-serif">${r[0]}</h4><div class="vd ok"><b>Спасаем продукты</b>${r[1]}</div><button class="cta" data-a="close">Отлично</button>`)},
+  pro:()=>sheet(`<h4 style="margin:0 0 8px;font:700 18px Unbounded,sans-serif">Нутри Pro</h4><div class="vd ok">Автоматический КБЖУ по чекам<br>Рецепты из того, что скоро испортится<br>Подсказки, чем добрать норму за день</div><button class="cta" data-a="close">Попробовать за 1 490 ₽/год (демо)</button>`)
+ })[a.a]?.()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+renderTop();renderBars(true);renderRecipe();renderFridge();
+</script>
+</body>
+</html>
